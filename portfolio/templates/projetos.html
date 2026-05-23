@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Projetos | Fabio Henrique{% endblock %}
+{% block content %}
+<section>
+    <div class="page-header">
+        <h1 class="section-title">Meus Projetos</h1>
+        <p class="page-description">Projetos ligados a backend, APIs, portfólio profissional e desenvolvimento de jogos digitais.</p>
+    </div>
+
+    <div class="cards-grid">
+        {% for projeto in projetos %}
+        <a href="{% url 'detalhes_projeto' id_projeto=projeto.id %}" class="card-link">
+            <article class="card">
+                <div class="project-card">
+                    <h3>{{ projeto.titulo }}</h3>
+                    <p>{{ projeto.descricao }}</p>
+                    <div class="project-techs">
+                        {% for tech in projeto.tecnologia.split %}
+                            <span class="tech-tag">{{ tech|cut:"," }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </article>
+        </a>
+        {% empty %}
+        <p class="text-muted">Nenhum projeto encontrado.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

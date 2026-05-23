@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% block title %}Home | {{ perfil.nome }}{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <p class="hero-greeting">{{ perfil.saudacao }}</p>
+        <h1 class="hero-title">{{ perfil.nome }}</h1>
+        <p class="hero-role">{{ perfil.titulo }}</p>
+        <p class="hero-description">{{ perfil.resumo }}</p>
+        <div class="hero-buttons">
+            <a href="{% url 'lista_projetos' %}" class="btn btn-primary">Ver Projetos</a>
+            <a href="mailto:{{ perfil.email }}" class="btn btn-outline">Entrar em Contato</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Sobre</h2>
+    <div class="about-content">
+        {% for paragrafo in perfil.sobre %}
+            <p>{{ paragrafo }}</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Habilidades</h2>
+    <ul class="skills-list">
+        {% for habilidade in habilidades %}
+            <li class="tag">{{ habilidade.nome }}</li>
+        {% endfor %}
+    </ul>
+</section>
+
+<section class="section" id="experiencia">
+    <h2 class="section-title">Experiência</h2>
+    <div class="timeline-list">
+        {% for grupo in experiencias_grouped %}
+            <article class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <h3>{{ grupo.empresa }}</h3>
+                    </div>
+                </div>
+                {% if grupo.common_atividades %}
+                    <div class="common-activities card">
+                        <p class="section-subtitle">Responsabilidades comuns</p>
+                        <ul>
+                            {% for act in grupo.common_atividades %}
+                                <li>{{ act }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+
+                <div class="company-roles">
+                    {% for role in grupo.roles %}
+                        <div class="role-entry">
+                            <div class="role-head">
+                                <h4 class="role-title">{{ role.cargo }}</h4>
+                                <span class="role-period">{{ role.periodo }}</span>
+                            </div>
+                            <p class="timeline-location">{{ role.local }}</p>
+                            <p class="timeline-description">{{ role.descricao }}</p>
+                            {% if role.atividades_especificas %}
+                                <ul class="timeline-activities">
+                                    {% for atividade in role.atividades_especificas %}
+                                        <li>{{ atividade }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                            {% if not forloop.last %}
+                                <hr class="role-separator">
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Formação</h2>
+    <div class="info-grid single">
+        <div>
+            <h3 class="section-subtitle">Formação acadêmica</h3>
+            {% for formacao in formacoes %}
+                <article class="info-item">
+                    <h4>{{ formacao.instituicao }}</h4>
+                    <p class="info-main">{{ formacao.curso }}</p>
+                    <p class="info-muted">{{ formacao.periodo }}</p>
+                    <p>{{ formacao.detalhes }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section" id="contato">
+    <h2 class="section-title">Contatos</h2>
+    <div class="contact-grid">
+        <a class="contact-item" href="mailto:{{ perfil.email }}">
+            <div class="contact-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+            </div>
+            <div>
+                <p class="contact-label">Email</p>
+                <p class="contact-value">{{ perfil.email }}</p>
+            </div>
+        </a>
+        <a class="contact-item" href="{{ perfil.linkedin_url }}" target="_blank" rel="noopener noreferrer">
+            <div class="contact-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                    <rect width="4" height="12" x="2" y="9"/>
+                    <circle cx="4" cy="4" r="2"/>
+                </svg>
+            </div>
+            <div>
+                <p class="contact-label">LinkedIn</p>
+                <p class="contact-value">{{ perfil.linkedin_usuario }}</p>
+            </div>
+        </a>
+        <a class="contact-item" href="{{ perfil.github_url }}" target="_blank" rel="noopener noreferrer">
+            <div class="contact-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+            </div>
+            <div>
+                <p class="contact-label">GitHub</p>
+                <p class="contact-value">{{ perfil.github_usuario }}</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="contact-card card">
+        {% if messages %}
+            <div class="form-messages">
+                {% for msg in messages %}
+                    <p class="form-message">{{ msg }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <form action="" method="post" class="contact-form">
+            {% csrf_token %}
+            <div class="form-fields">
+                {{ form.as_p }}
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Enviar</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
